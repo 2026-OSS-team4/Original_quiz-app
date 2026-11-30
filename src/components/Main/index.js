@@ -23,7 +23,7 @@ import { shuffle } from '../../utils';
 
 import Offline from '../Offline';
 
-const Main = ({ startQuiz }) => {
+const Main = ({ startQuiz, openCustomQuiz }) => {
   const [category, setCategory] = useState('0');
   const [numOfQuestions, setNumOfQuestions] = useState(5);
   const [difficulty, setDifficulty] = useState('easy');
@@ -227,6 +227,14 @@ const Main = ({ startQuiz }) => {
                   content={processing ? 'Processing...' : 'Play Now'}
                   onClick={fetchData}
                   disabled={!allFieldsSelected || processing}
+                />                
+                <Button
+                  size="big"
+                  icon="pencil"
+                  labelPosition="left"
+                  content="나만의 퀴즈"
+                  onClick={openCustomQuiz}
+                  disabled={processing}
                 />
               </Item.Extra>
             </Item.Content>
@@ -240,6 +248,7 @@ const Main = ({ startQuiz }) => {
 
 Main.propTypes = {
   startQuiz: PropTypes.func.isRequired,
+  openCustomQuiz: PropTypes.func.isRequired,
 };
 
 export default Main;
