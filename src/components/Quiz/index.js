@@ -42,6 +42,7 @@ const Quiz = ({ data, countdownTime, endQuiz }) => {
       question: he.decode(data[questionIndex].question),
       user_answer: userSlectedAns,
       correct_answer: he.decode(data[questionIndex].correct_answer),
+      category: data[questionIndex].category,
       point,
     });
 
@@ -61,6 +62,27 @@ const Quiz = ({ data, countdownTime, endQuiz }) => {
   };
 
   const timeOver = timeTaken => {
+    const remainingQuestions = data.slice(questionIndex).map((item, index) => {
+      const question = he.decode(item.question);
+      const correctAnswer = he.decode(item.correct_answer);
+      const userAnswer = index === 0 ? userSlectedAns : null;
+
+      return {
+        question,
+        user_answer: userAnswer,
+        correct_answer: correctAnswer,
+        category: item.category,
+        point: userAnswer === correctAnswer ? 1 : 0,
+      };
+    });
+    const allQuestionsAndAnswers = [
+      ...questionsAndAnswers,
+      ...remainingQuestions,
+    ];
+    const additionalCorrectAnswers = remainingQuestions.filter(
+      item => item.point === 1
+    ).length;
+    
     return endQuiz({
       totalQuestions: data.length,
       correctAnswers,
