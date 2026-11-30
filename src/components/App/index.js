@@ -35,7 +35,7 @@ const App = () => {
 
   const endQuiz = resultData => {
     saveWrongAnswerList(resultData.questionsAndAnswers);
-    
+
     setLoading(true);
     setLoadingMessage({
       title: 'Fetching your results...',
@@ -91,7 +91,8 @@ const App = () => {
 
   return (
     <Layout>
-            {!loading && isCustomQuizOpen && (
+      {loading && <Loader {...loadingMessage} />}
+      {!loading && isCustomQuizOpen && (
         <CustomQuiz onBack={() => setIsCustomQuizOpen(false)} />
       )}
       {!loading && !isCustomQuizOpen && !isQuizStarted && !isQuizCompleted && (
