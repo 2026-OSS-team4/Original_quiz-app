@@ -10,8 +10,6 @@ import {
   Message,
 } from 'semantic-ui-react';
 
-import mindImg from '../../images/mind.svg';
-
 import {
   CATEGORIES,
   NUM_OF_QUESTIONS,
@@ -22,6 +20,7 @@ import {
 import { shuffle } from '../../utils';
 
 import Offline from '../Offline';
+import WrongAnswer from '../WrongAnswers';
 
 const Main = ({ startQuiz, openCustomQuiz }) => {
   const [category, setCategory] = useState('0');
@@ -117,7 +116,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
       <Segment>
         <Item.Group divided>
           <Item>
-            <Item.Image src={mindImg} />
+             <Item.Image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpntPTQoRom1a95JXRUCRSc1LJAGujtuqWfhHLVYR_JQ&s=10" alt="한동대학교 로고" />
             <Item.Content>
               <Item.Header>
                 <h1>The Ultimate Trivia Quiz</h1>
@@ -236,6 +235,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   onClick={openCustomQuiz}
                   disabled={processing}
                 />
+                <WrongAnswer />
               </Item.Extra>
             </Item.Content>
           </Item>
