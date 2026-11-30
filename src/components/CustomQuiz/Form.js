@@ -8,7 +8,7 @@ const CustomQuizForm = ({ onSubmit }) => {
     const [question, setQuestion] = useState('');
     const [options, setOptions] = useState(EMPTY_OPTIONS);
     const [answerIndex, setAnswerIndex] = useState(null);
-
+    const [error, setError] = useState(null);
     const handleOptionChange = (index, value) => {
         setOptions(options.map((option, i) => (i === index ? value : option)));
     };
