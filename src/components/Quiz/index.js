@@ -85,9 +85,9 @@ const Quiz = ({ data, countdownTime, endQuiz }) => {
     
     return endQuiz({
       totalQuestions: data.length,
-      correctAnswers,
+      correctAnswers: correctAnswers + additionalCorrectAnswers,
       timeTaken,
-      questionsAndAnswers,
+      questionsAndAnswers: allQuestionsAndAnswers,
     });
   };
 
