@@ -5,7 +5,7 @@ import Loader from '../Loader';
 import Main from '../Main';
 import Quiz from '../Quiz';
 import Result from '../Result';
-
+import { saveWrongAnswerList} from '../../utils/wrongAnswers';
 import { shuffle } from '../../utils';
 
 const App = () => {
@@ -33,6 +33,8 @@ const App = () => {
   };
 
   const endQuiz = resultData => {
+    saveWrongAnswerList(resultData.questionsAndAnswers);
+    
     setLoading(true);
     setLoadingMessage({
       title: 'Fetching your results...',
