@@ -1,1 +1,140 @@
 @import url(../node_modules/semantic-ui-css/semantic.min.css);
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background: #f4f7fa;
+}
+
+body {
+  min-height: 10vh;
+  margin: 0;
+  background: #f4f7fa;
+  color: #243447;
+  font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo",
+    sans-serif;
+  line-height: 1.65;
+}
+
+.ui.menu.inverted {
+  min-height: 70px;
+  padding: 0;
+  border: 0;
+  background: #163d62;
+}
+
+.ui.menu.inverted .header.item h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.ui.container {
+  max-width: 960px !important;
+  padding-top: 34px;
+}
+
+.ui.segment {
+  border: 1px solid rgba(31, 86, 135, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(29, 61, 91, 0.08);
+}
+
+h1,
+h2,
+h3,
+.ui.header {
+  color: #243447;
+  font-family: inherit;
+}
+
+.ui.item .header h1 {
+  color: #163d62;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.ui.divider {
+  border-top-color: #e8edf2 !important;
+}
+
+.ui.item .meta p,
+.ui.item .description h3 {
+  color: #627386;
+}
+
+.ui.primary.button,
+.ui.primary.buttons .button {
+  background: #1f5687;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px rgba(32, 87, 135, 0.16);
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ui.primary.button:hover,
+.ui.primary.buttons .button:hover {
+  background: #163d62;
+  box-shadow: 0 7px 16px rgba(31, 86, 135, 0.2);
+  transform: translateY(-1px);
+}
+.ui.teal.button {
+  background: #668b83;
+  border-radius: 10px;
+}
+
+.ui.selection.dropdown,
+.ui.search.selection.dropdown {
+  min-height: 48px;
+  border-color: #dbe4ec;
+  border-radius: 10px;
+  color: #243447;
+}
+
+.ui.selection.dropdown:focus,
+.ui.selection.active.dropdown {
+  border-color: #1f5687;
+}
+
+.ui.vertical.menu {
+  overflow: hidden;
+  border: 1px solid #e1e8ef;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.ui.vertical.menu .item {
+  padding: 1.05rem 1.25rem;
+  color: #243447;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.ui.vertical.menu .item:hover {
+  background: #eaf2f8;
+  color: #163d62;
+}
+
+.ui.vertical.menu .active.item {
+  background: #eaf2f8;
+  color: #163d62;
+  font-weight: 700;
+}
+
+.ui.message {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.ui.header.block {
+  border-radius: 12px;
+}
+
+.ui.tabular.menu,
+.ui.menu:not(.inverted) {
+  border-color: #e1e8ef;
+}
+
+.ui.menu:not(.inverted) .active.item {
+  border-color: #1f5687;
+  color: #163d62;
+}
