@@ -82,12 +82,12 @@ const Quiz = ({ data, countdownTime, endQuiz }) => {
     const additionalCorrectAnswers = remainingQuestions.filter(
       item => item.point === 1
     ).length;
-    
+
     return endQuiz({
       totalQuestions: data.length,
-      correctAnswers,
+      correctAnswers: correctAnswers + additionalCorrectAnswers,
       timeTaken,
-      questionsAndAnswers,
+      questionsAndAnswers: allQuestionsAndAnswers,
     });
   };
 
