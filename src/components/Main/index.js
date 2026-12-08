@@ -13,19 +13,19 @@ import {
 import {
   CATEGORIES,
   NUM_OF_QUESTIONS,
-  DIFFICULTY,
   QUESTIONS_TYPE,
   COUNTDOWN_TIME,
 } from '../../constants';
-import { shuffle } from '../../utils';
-
+import { shuffle, convertEconomyQuizzes } from '../../utils';
 import Offline from '../Offline';
 import WrongAnswer from '../WrongAnswers';
 
+const ECONOMY_API =
+  'https://api.odcloud.kr/api/15131287/v1/uddi:28b321b1-0351-4451-956c-8e197151877f';
+
 const Main = ({ startQuiz, openCustomQuiz }) => {
-  const [category, setCategory] = useState('0');
+  const [category, setCategory] = useState('economy');
   const [numOfQuestions, setNumOfQuestions] = useState(5);
-  const [difficulty, setDifficulty] = useState('easy');
   const [questionsType, setQuestionsType] = useState('0');
   const [countdownTime, setCountdownTime] = useState({
     hours: 0,
@@ -44,7 +44,6 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
   if (
     category &&
     numOfQuestions &&
-    difficulty &&
     questionsType &&
     (countdownTime.hours || countdownTime.minutes || countdownTime.seconds)
   ) {
@@ -56,43 +55,39 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
 
     if (error) setError(null);
 
-    const API = `https://opentdb.com/api.php?amount=${numOfQuestions}&category=${category}&difficulty=${difficulty}&type=${questionsType}`;
+    const API = `${ECONOMY_API}?page=1&perPage=1000&serviceKey=${process.env.REACT_APP_QUIZ_API_KEY}`;
 
     fetch(API)
       .then(respone => respone.json())
       .then(data =>
         setTimeout(() => {
-          const { response_code, results } = data;
-
-          if (response_code === 1) {
-            const message = (
-              <p>
-                The API doesn't have enough questions for your query. (Ex.
-                Asking for 50 Questions in a Category that only has 20.)
-                <br />
-                <br />
-                Please change the <strong>No. of Questions</strong>,{' '}
-                <strong>Difficulty Level</strong>, or{' '}
-                <strong>Type of Questions</strong>.
-              </p>
-            );
-
+          if (!Array.isArray(data.data)) {
             setProcessing(false);
-            setError({ message });
+            setError({
+              message: '퀴즈를 불러오지 못했습니다. 인증키를 확인해 주세요.',
+            });
 
             return;
           }
 
-          results.forEach(element => {
-            element.options = shuffle([
-              element.correct_answer,
-              ...element.incorrect_answers,
-            ]);
-          });
+          const converted = convertEconomyQuizzes(data.data);
+          const quizzes = shuffle(
+            questionsType === '0'
+              ? converted
+              : converted.filter(quiz => quiz.type === questionsType)
+          );
+          if (quizzes.length < numOfQuestions) {
+            setProcessing(false);
+            setError({
+              message: `문제가 ${quizzes.length}개뿐입니다. 문제 수를 줄여 주세요.`,
+            });
+
+            return;
+          }
 
           setProcessing(false);
           startQuiz(
-            results,
+            quizzes.slice(0, numOfQuestions),
             countdownTime.hours + countdownTime.minutes + countdownTime.seconds
           );
         }, 1000)
@@ -116,7 +111,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
       <Segment>
         <Item.Group divided>
           <Item>
-             <Item.Image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpntPTQoRom1a95JXRUCRSc1LJAGujtuqWfhHLVYR_JQ&s=10" alt="한동대학교 로고" />
+            <Item.Image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpntPTQoRom1a95JXRUCRSc1LJAGujtuqWfhHLVYR_JQ&s=10" alt="한동대학교 로고" />
             <Item.Content>
               <Item.Header>
                 <h1>The Ultimate Trivia Quiz</h1>
@@ -152,19 +147,6 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   options={NUM_OF_QUESTIONS}
                   value={numOfQuestions}
                   onChange={(e, { value }) => setNumOfQuestions(value)}
-                  disabled={processing}
-                />
-                <br />
-                <p>How difficult do you want your quiz to be?</p>
-                <Dropdown
-                  fluid
-                  selection
-                  name="difficulty"
-                  placeholder="Select Difficulty Level"
-                  header="Select Difficulty Level"
-                  options={DIFFICULTY}
-                  value={difficulty}
-                  onChange={(e, { value }) => setDifficulty(value)}
                   disabled={processing}
                 />
                 <br />
@@ -226,7 +208,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   content={processing ? 'Processing...' : 'Play Now'}
                   onClick={fetchData}
                   disabled={!allFieldsSelected || processing}
-                />                
+                />
                 <Button
                   size="big"
                   icon="pencil"

@@ -4,3 +4,4 @@ export { default as getLetter } from './getLetter';
 export { default as shuffle } from './shuffle';
 export { default as timeConverter } from './timeConverter';
 export * from './customQuizStorage';
+export { default as convertEconomyQuizzes } from './ecoQuiz';

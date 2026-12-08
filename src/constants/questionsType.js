@@ -1,18 +1,18 @@
 const QUESTIONS_TYPE = [
   {
     key: '0',
-    text: 'Any Type',
+    text: '전체',
     value: '0',
   },
   {
     key: 'multiple',
-    text: 'Multiple Choice',
+    text: '객관식',
     value: 'multiple',
   },
   {
-    key: 'boolean',
-    text: 'True / False',
-    value: 'boolean',
+    key: 'ox',
+    text: 'OX 퀴즈',
+    value: 'ox',
   },
 ];
 
