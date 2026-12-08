@@ -55,8 +55,10 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
 
     if (error) setError(null);
 
-    const API = `${ECONOMY_API}?page=1&perPage=1000&serviceKey=${process.env.REACT_APP_QUIZ_API_KEY}`;
-
+    const API =
+      process.env.NODE_ENV === 'production'
+        ? '/api/quiz'
+        : `${ECONOMY_API}?page=1&perPage=1000&serviceKey=${process.env.REACT_APP_QUIZ_API_KEY}`;
     fetch(API)
       .then(respone => respone.json())
       .then(data =>
