@@ -40,7 +40,7 @@ const Stats = ({
         Time Taken:{' '}
         {`${Number(hours)}h ${Number(minutes)}m ${Number(seconds)}s`}
       </Header>
-      <div style={{ marginTop: 35 }}>
+      <div className="result-actions" style={{ marginTop: 35 }}>
         <Button
           primary
           content="Play Again"

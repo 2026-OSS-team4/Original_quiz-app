@@ -4,6 +4,7 @@ import { Table } from 'semantic-ui-react';
 
 const QNA = ({ questionsAndAnswers }) => {
   return (
+    <div className="results-table-wrap">
     <Table celled striped selectable size="large">
       <Table.Header>
         <Table.Row>
@@ -26,6 +27,7 @@ const QNA = ({ questionsAndAnswers }) => {
         ))}
       </Table.Body>
     </Table>
+    </div>
   );
 };
 
