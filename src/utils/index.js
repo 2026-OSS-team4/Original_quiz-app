@@ -5,3 +5,4 @@ export { default as shuffle } from './shuffle';
 export { default as timeConverter } from './timeConverter';
 export * from './customQuizStorage';
 export { default as convertEconomyQuizzes } from './ecoQuiz';
+export { default as convertMockQuizzes } from './mockQuiz';
