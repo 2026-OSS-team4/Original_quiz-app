@@ -5,7 +5,10 @@ import Loader from '../Loader';
 import Main from '../Main';
 import Quiz from '../Quiz';
 import Result from '../Result';
-import { saveWrongAnswerList} from '../../utils/wrongAnswers';
+
+import CustomQuiz from '../CustomQuiz';
+import { saveWrongAnswerList } from '../../utils/wrongAnswers';
+
 import { shuffle } from '../../utils';
 
 const App = () => {
@@ -16,7 +19,7 @@ const App = () => {
   const [isQuizStarted, setIsQuizStarted] = useState(false);
   const [isQuizCompleted, setIsQuizCompleted] = useState(false);
   const [resultData, setResultData] = useState(null);
-
+  const [isCustomQuizOpen, setIsCustomQuizOpen] = useState(false);
   const startQuiz = (data, countdownTime) => {
     setLoading(true);
     setLoadingMessage({
@@ -34,7 +37,7 @@ const App = () => {
 
   const endQuiz = resultData => {
     saveWrongAnswerList(resultData.questionsAndAnswers);
-    
+
     setLoading(true);
     setLoadingMessage({
       title: 'Fetching your results...',
@@ -91,8 +94,14 @@ const App = () => {
   return (
     <Layout>
       {loading && <Loader {...loadingMessage} />}
-      {!loading && !isQuizStarted && !isQuizCompleted && (
-        <Main startQuiz={startQuiz} />
+      {!loading && isCustomQuizOpen && (
+        <CustomQuiz onBack={() => setIsCustomQuizOpen(false)} />
+      )}
+      {!loading && !isCustomQuizOpen && !isQuizStarted && !isQuizCompleted && (
+        <Main
+          startQuiz={startQuiz}
+          openCustomQuiz={() => setIsCustomQuizOpen(true)}
+        />
       )}
       {!loading && isQuizStarted && (
         <Quiz data={data} countdownTime={countdownTime} endQuiz={endQuiz} />
