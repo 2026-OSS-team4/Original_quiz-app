@@ -16,12 +16,35 @@ import {
   QUESTIONS_TYPE,
   COUNTDOWN_TIME,
 } from '../../constants';
-import { shuffle, convertEconomyQuizzes } from '../../utils';
+import { shuffle, convertEconomyQuizzes, convertMockQuizzes } from '../../utils'; 
 import Offline from '../Offline';
 import WrongAnswer from '../WrongAnswers';
 
+const MOCK_API = 'https://6ae2ab73bbb54129229a3a40.mockapi.io/api/oss';
 const ECONOMY_API =
   'https://api.odcloud.kr/api/15131287/v1/uddi:28b321b1-0351-4451-956c-8e197151877f';
+const QUIZ_SOURCES = {
+  economy: {
+    url:
+      process.env.NODE_ENV === 'production'
+        ? '/api/quiz'
+        : `${ECONOMY_API}?page=1&perPage=1000&serviceKey=${process.env.REACT_APP_QUIZ_API_KEY}`,
+    pick: data => data.data,
+    convert: convertEconomyQuizzes,
+  },
+  sangsik: {
+    url: `${MOCK_API}/sangsik`,
+    pick: data => data,
+    convert: convertMockQuizzes,
+  },
+  sajasung: {
+    url: `${MOCK_API}/sajasung`,
+    pick: data => data,
+    convert: convertMockQuizzes,
+  },
+};
+
+
 
 const Main = ({ startQuiz, openCustomQuiz }) => {
   const [category, setCategory] = useState('economy');
@@ -55,24 +78,24 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
 
     if (error) setError(null);
 
-    const API =
-      process.env.NODE_ENV === 'production'
-        ? '/api/quiz'
-        : `${ECONOMY_API}?page=1&perPage=1000&serviceKey=${process.env.REACT_APP_QUIZ_API_KEY}`;
-    fetch(API)
+    const source = QUIZ_SOURCES[category];
+
+    fetch(source.url)
       .then(respone => respone.json())
       .then(data =>
         setTimeout(() => {
-          if (!Array.isArray(data.data)) {
+          const rawList = source.pick(data);
+
+          if (!Array.isArray(rawList)) {
             setProcessing(false);
             setError({
-              message: '퀴즈를 불러오지 못했습니다. 인증키를 확인해 주세요.',
+              message: '퀴즈를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',
             });
 
             return;
           }
 
-          const converted = convertEconomyQuizzes(data.data);
+          const converted = source.convert(rawList);
           const quizzes = shuffle(
             questionsType === '0'
               ? converted
