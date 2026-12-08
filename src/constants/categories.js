@@ -14,6 +14,11 @@ const CATEGORIES = [
     text: '사자성어',
     value: 'sajasung',
   },
+  {
+  key: 'handong',
+  text: '한동대',
+  value: 'handong',
+},
 ];
 
 export default CATEGORIES;

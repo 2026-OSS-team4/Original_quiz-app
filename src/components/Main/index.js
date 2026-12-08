@@ -42,6 +42,11 @@ const QUIZ_SOURCES = {
     pick: data => data,
     convert: convertMockQuizzes,
   },
+  handong: {
+  url: 'https://6adea6dd4e88f1bba4a53a30.mockapi.io/handongQuiz',
+  pick: data => data,
+  convert: convertMockQuizzes,
+},
 };
 
 
@@ -132,14 +137,15 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
   if (offline) return <Offline />;
 
   return (
-    <Container>
+    <Container className="quiz-screen">
       <Segment>
         <Item.Group divided>
           <Item>
             <Item.Image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpntPTQoRom1a95JXRUCRSc1LJAGujtuqWfhHLVYR_JQ&s=10" alt="한동대학교 로고" />
             <Item.Content>
               <Item.Header>
-                <h1>The Ultimate Trivia Quiz</h1>
+                <h1>HanstQuiz: 한동 적응 능력 평가</h1>
+                <p class="explain">한동대학교 학생들을 위한 적응 능력 평가 퀴즈입니다. 아래의 옵션을 선택하고 "Play Now" 버튼을 눌러 퀴즈를 시작하세요.</p>
               </Item.Header>
               {error && (
                 <Message error onDismiss={() => setError(null)}>
@@ -149,7 +155,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
               )}
               <Divider />
               <Item.Meta>
-                <p>In which category do you want to play the quiz?</p>
+                <p>퀴즈 카테고리를 선택해주세요.</p>
                 <Dropdown
                   fluid
                   selection
@@ -162,7 +168,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   disabled={processing}
                 />
                 <br />
-                <p>How many questions do you want in your quiz?</p>
+                <p>퀴즈 문제 수를 선택해주세요.</p>
                 <Dropdown
                   fluid
                   selection
@@ -175,7 +181,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   disabled={processing}
                 />
                 <br />
-                <p>Which type of questions do you want in your quiz?</p>
+                <p>퀴즈 유형을 선택해주세요.</p>
                 <Dropdown
                   fluid
                   selection
@@ -188,7 +194,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                   disabled={processing}
                 />
                 <br />
-                <p>Please select the countdown time for your quiz.</p>
+                <p>카운트다운 시간을 선택해주세요.</p>
                 <Dropdown
                   search
                   selection
@@ -224,7 +230,7 @@ const Main = ({ startQuiz, openCustomQuiz }) => {
                 />
               </Item.Meta>
               <Divider />
-              <Item.Extra>
+              <Item.Extra className="main-actions">
                 <Button
                   primary
                   size="big"
