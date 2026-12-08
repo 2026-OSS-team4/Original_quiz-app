@@ -93,7 +93,13 @@ const App = () => {
     <Layout>
       {loading && <Loader {...loadingMessage} />}
       {!loading && isCustomQuizOpen && (
-        <CustomQuiz onBack={() => setIsCustomQuizOpen(false)} />
+        <CustomQuiz
+          onBack={() => setIsCustomQuizOpen(false)}
+          startQuiz={(data, countdownTime) => {
+            setIsCustomQuizOpen(false);
+            startQuiz(data, countdownTime);
+          }}
+        />
       )}
       {!loading && !isCustomQuizOpen && !isQuizStarted && !isQuizCompleted && (
         <Main

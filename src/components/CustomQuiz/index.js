@@ -14,11 +14,12 @@ import {
   loadCustomQuizzes,
   addCustomQuiz,
   deleteCustomQuiz,
+  shuffle,
 } from '../../utils';
 import CustomQuizForm from './Form';
 
 
-const CustomQuiz = ({ onBack }) => {
+const CustomQuiz = ({ onBack, startQuiz }) => {
   const [quizzes, setQuizzes] = useState(() => loadCustomQuizzes());
 
   const handleAdd = quiz => {
@@ -29,7 +30,18 @@ const CustomQuiz = ({ onBack }) => {
     setQuizzes(deleteCustomQuiz(id));
   };
 
-    return (
+  const handlePlay = () => {
+    const data = quizzes.map(quiz => ({
+      category: '나만의 퀴즈',
+      question: quiz.question,
+      correct_answer: quiz.options[quiz.answerIndex],
+      options: shuffle([...quiz.options]),
+    }));
+
+    startQuiz(shuffle(data), quizzes.length * 30);
+  };
+
+  return (
     <Container>
       <Segment>
         <Button floated="right" icon="home" content="홈으로" onClick={onBack} />
@@ -38,6 +50,15 @@ const CustomQuiz = ({ onBack }) => {
         <CustomQuizForm onSubmit={handleAdd} />
       </Segment>
       <Segment>
+        <Button
+          primary
+          floated="right"
+          icon="play"
+          content="내 퀴즈 풀기"
+          onClick={handlePlay}
+          disabled={quizzes.length === 0}
+        />
+
         <Header as="h2">{`만든 문제 (${quizzes.length})`}</Header>
         {quizzes.length === 0 && (
           <Message info content="아직 만든 문제가 없습니다." />
@@ -74,3 +95,7 @@ CustomQuiz.propTypes = {
 };
 
 export default CustomQuiz;
+CustomQuiz.propTypes = {
+  onBack: PropTypes.func.isRequired,
+  startQuiz: PropTypes.func.isRequired,
+};
