@@ -42,7 +42,7 @@ const CustomQuiz = ({ onBack, startQuiz }) => {
   };
 
   return (
-    <Container>
+    <Container className="custom-quiz-screen">
       <Segment>
         <Button floated="right" icon="home" content="홈으로" onClick={onBack} />
         <Header as="h1">나만의 퀴즈 만들기</Header>
