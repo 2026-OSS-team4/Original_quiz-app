@@ -5,8 +5,10 @@ import Loader from '../Loader';
 import Main from '../Main';
 import Quiz from '../Quiz';
 import Result from '../Result';
+
 import CustomQuiz from '../CustomQuiz';
 import { saveWrongAnswerList } from '../../utils/wrongAnswers';
+
 import { shuffle } from '../../utils';
 
 const App = () => {
