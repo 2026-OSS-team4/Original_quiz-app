@@ -52,7 +52,7 @@ const QUIZ_SOURCES = {
 
 
 const Main = ({ startQuiz, openCustomQuiz }) => {
-  const [category, setCategory] = useState('economy');
+  const [category, setCategory] = useState('handong');
   const [numOfQuestions, setNumOfQuestions] = useState(5);
   const [questionsType, setQuestionsType] = useState('0');
   const [countdownTime, setCountdownTime] = useState({
